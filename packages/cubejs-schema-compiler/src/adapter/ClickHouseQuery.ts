@@ -278,6 +278,8 @@ export class ClickHouseQuery extends BaseQuery {
     delete templates.types.interval;
     delete templates.types.binary;
 
+    templates.operators.is_not_distinct_from = 'IS NOT DISTINCT FROM';
+
     templates.statements.time_series_select = 'SELECT parseDateTimeBestEffort(dates.f) date_from, parseDateTimeBestEffort(dates.t) date_to \n' +
     'FROM (\n' +
     '{% for time_item in seria  %}' +
